@@ -1,0 +1,215 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "minimumVersion": "4.0.0",
+  "failOnParseError": true,
+  // An export of an entry file needs a caller too: a published package turns it off.
+  "includeEntryExports": true,
+  // A JSDoc tag never keeps a dead export alive.
+  "keepExportTags": [],
+  "rules": {
+    // Unused code and dependencies
+    "unused-file": "error",
+    "unused-export": "error",
+    "unused-type": "error",
+    // A component keeps its props type private, and `unused-type` refuses the export that this rule asks for.
+    "private-type-leak": "off",
+    "deprecated-export-in-use": "error",
+    "unused-dependency": "error",
+    "unused-dev-dependency": "error",
+    "unused-optional-dependency": "error",
+    "unused-enum-member": "error",
+    "unused-class-member": "error",
+    "unused-protected-class-member": "error",
+    "namespace-escape": "error",
+    "test-only-export": "error",
+    "low-signal-test": "error",
+    "unused-namespace-member": "error",
+    "unused-store-member": "error",
+    "unresolved-import": "error",
+    "unlisted-dependency": "error",
+    "unlisted-binary": "error",
+    "duplicate-export": "error",
+    "duplicate-export-alias": "error",
+    "type-only-dependency": "error",
+    "test-only-dependency": "error",
+    "dev-dependency-in-production": "error",
+    "invalid-client-export": "error",
+    "mixed-client-server-barrel": "error",
+    "misplaced-directive": "error",
+    "unprovided-inject": "error",
+    "unrendered-component": "error",
+    "unused-component-prop": "error",
+    "absent-component-prop": "error",
+    "constant-parameter": "error",
+    "unused-component-emit": "error",
+    "unused-component-input": "error",
+    "unused-component-output": "error",
+    "unused-svelte-event": "error",
+    "unused-server-action": "error",
+    "unused-load-data-key": "error",
+    "unused-effect-layer": "error",
+    "unused-tagged-error": "error",
+    "unproduced-catch-tag": "error",
+    "route-collision": "error",
+    "dynamic-segment-name-conflict": "error",
+    "stale-suppression": "error",
+    "missing-suppression-reason": "error",
+    "unused-catalog-entry": "error",
+    "empty-catalog-group": "error",
+    "unresolved-catalog-reference": "error",
+    "unused-dependency-override": "error",
+    "misconfigured-dependency-override": "error",
+    "prop-drilling": "error",
+    "thin-wrapper": "error",
+    "duplicate-prop-shape": "error",
+    // Architecture
+    "circular-dependency": "error",
+    "re-export-cycle": "error",
+    "package-cycle": "error",
+    "boundary-violation": "error",
+    "boundary-coverage": "error",
+    "boundary-call-violation": "error",
+    "policy-violation": "error",
+    // Copies
+    "code-duplication": "error",
+    "invalid-suppression-marker": "error",
+    // Complexity and styles
+    "high-cyclomatic-complexity": "error",
+    "high-cognitive-complexity": "error",
+    // Without measured coverage, the score is a guess made from the imports of the tests.
+    "high-crap-score": "off",
+    "long-file": "error",
+    // A test imports what it proves: a file with no test is a choice.
+    "untested-file": "off",
+    // A test imports what it proves: an export with no test is a choice.
+    "untested-export": "off",
+    // It also reports sizes that no token can hold, such as container query units.
+    "css-token-drift": "warn",
+    "css-duplicate-block": "error",
+    // A selector that follows a third-party component has no simpler form.
+    "css-selector-complexity": "warn",
+    // It does not see the classes that a library or a generated page adds.
+    "css-dead-surface": "warn",
+    "css-broken-reference": "error",
+    "invalid-threshold-override": "error",
+    // Feature flags
+    // It lists flags, it names no defect.
+    "feature-flag": "off",
+    // What a change weakens
+    "weakened-test": "error",
+    "added-suppression": "error",
+    "test-only-branch": "error",
+    "diverged-clone-sibling": "error",
+    // A new dependency is a choice that a pull request names, and no one can bypass the CI.
+    "added-dependency": "warn",
+    "introduced-clone-group": "error",
+    // Security
+    "client-server-leak": "error",
+    "server-only-import": "error",
+    "angular-trusted-html": "error",
+    "cleartext-transport": "error",
+    "code-injection": "error",
+    "command-injection": "error",
+    "dangerous-html": "error",
+    "deprecated-cipher": "error",
+    "dom-document-write": "error",
+    "dynamic-module-load": "error",
+    "dynamic-regex": "error",
+    "electron-unsafe-webpreferences": "error",
+    "hardcoded-secret": "error",
+    "header-injection": "error",
+    "insecure-cookie": "error",
+    "insecure-randomness": "error",
+    "insecure-temp-file": "error",
+    "jquery-html": "error",
+    "jwt-alg-none": "error",
+    "jwt-verify-missing-algorithms": "error",
+    "llm-call-injection": "error",
+    "mass-assignment": "error",
+    "mysql-multiple-statements": "error",
+    "nextjs-open-redirect": "error",
+    "nosql-injection": "error",
+    "open-redirect": "error",
+    "path-traversal": "error",
+    "permissive-cors": "error",
+    "postmessage-wildcard-origin": "error",
+    "prototype-pollution": "error",
+    "react-router-open-redirect": "error",
+    "redos-regex": "error",
+    "remix-open-redirect": "error",
+    "resource-amplification": "error",
+    "route-send-file": "error",
+    "secret-pii-log": "error",
+    "secret-to-network": "error",
+    "sql-injection": "error",
+    "ssrf": "error",
+    "ssti": "error",
+    "template-escape-bypass": "error",
+    "tls-validation-disabled": "error",
+    "unsafe-buffer-alloc": "error",
+    "unsafe-deserialization": "error",
+    "weak-crypto": "error",
+    "webview-injection": "error",
+    "world-writable-permission": "error",
+    "xpath-injection": "error",
+    "xxe": "error",
+    "zip-slip": "error"
+  },
+  "framework": [
+    {
+      // Fallow does not see that a config extends a package, and reports this one as unused.
+      "name": "viclafouch-fallow-config",
+      "enablers": ["fallow"],
+      "toolingDependencies": ["@viclafouch/fallow-config"]
+    }
+  ],
+  "security": {
+    // Fallow traces few sources of input: without this, it hides the other calls and passes.
+    "candidates": ["security-sinks", "server-leaks"]
+  },
+  "lowSignalTests": {
+    // `mock-call-mirror` stays out: a call to Stripe or to Rust is what such a test has to prove.
+    "categories": [
+      "smoke",
+      "real-timer-wait",
+      "wall-clock-perf",
+      "duplicate-table-case"
+    ]
+  },
+  "duplication": {
+    // `structural` also finds a copy whose variables changed name.
+    "mode": "structural",
+    "minTokens": 65,
+    "tests": {
+      "ignore": false,
+      "minLines": 10
+    }
+  },
+  "health": {
+    // An exception lives in the config of the project, with its reason.
+    "suggestInlineSuppression": false,
+    "inlineThresholdOverrides": false
+  },
+  "bannedDependencies": {
+    "depcheck": { "replacement": "fallow" },
+    "eslint": { "replacement": "oxlint" },
+    "husky": { "replacement": "lefthook" },
+    "jscpd": { "replacement": "fallow" },
+    "knip": { "replacement": "fallow" },
+    "lint-staged": { "replacement": "lefthook" },
+    "madge": { "replacement": "fallow" },
+    "prettier": { "replacement": "oxfmt" }
+  },
+  "audit": {
+    "worsened": "error",
+    "gateTestFiles": true,
+    // `policy-relaxed` stays out: Fallow cannot read an npm base at the commit before, so each change of the lockfile would fail.
+    "failOnWeakening": [
+      "test-weakened",
+      "threshold-lowered",
+      "suppression-added",
+      "security-check-removed",
+      "trusted-file-edited"
+    ]
+  }
+}
