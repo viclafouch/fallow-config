@@ -6,92 +6,176 @@
   "includeEntryExports": true,
   // A JSDoc tag never keeps a dead export alive.
   "keepExportTags": [],
-  // A rule that Fallow already sets to `error` is left out, and a group sets each of its rules.
+  // The page of a rule: https://fallow.tools/docs/rules/<rule>.md
+  // Left out, since Fallow already sets them to `error`: unused files, exports and types, unlisted packages, broken boundaries.
+  // Left out too: the rules of Vue, Svelte, Angular and Effect.
   "rules": {
-    // Unused code and dependencies
-    "unused-deps": "error",
-    "misplaced-deps": "error",
-    "suppressions": "error",
-    // A component keeps its props type private, and `unused-type` refuses the export that this rule asks for.
-    "private-type-leak": "off",
-    "deprecated-export-in-use": "error",
-    "unused-enum-member": "error",
+    // --- Held by Oxlint, which also shows them in the editor
+    // Files that import each other in a loop
+    // Off because Oxlint refuses it: `import/no-cycle`
+    "circular-dependency": "off",
+    // Files that re-export each other in a loop
+    // Off because Oxlint refuses it: `import/no-cycle`
+    "re-export-cycle": "off",
+    // An `import * as` used as a whole value, which hides what is unused
+    // Off because Oxlint refuses every `import * as`: `import/no-namespace`
+    "namespace-escape": "off",
+    // A `require()` whose path is computed
+    // Off because Oxlint refuses it: `import/no-dynamic-require`
+    "dynamic-module-load": "off",
+    // A `@deprecated` export that code still calls
+    // Off because Oxlint refuses it, in packages too: `typescript/no-deprecated`
+    "deprecated-export-in-use": "off",
+    // A call to `document.write()`
+    // Off because Oxlint refuses it: `typescript/no-deprecated`
+    "dom-document-write": "off",
+    // A prop that the component receives and never reads
+    // Off because Oxlint refuses it: `no-unused-vars`
+    "unused-component-prop": "off",
+    // A function with too many paths
+    // Off because Oxlint refuses it over the same limit, 20: `complexity`
+    "high-cyclomatic-complexity": "off",
+    // A file with too many lines
+    // Off because Oxlint refuses it over 700 lines: `max-lines`
+    "long-file": "off",
+
+    // --- Held by TypeScript
+    // An enum member that nothing reads
+    // Off because TypeScript refuses every enum: `erasableSyntaxOnly`
+    "unused-enum-member": "off",
+    // A member of a TypeScript namespace that nothing reads
+    // Off because TypeScript refuses every namespace with code: `erasableSyntaxOnly`
+    "unused-namespace-member": "off",
+
+    // --- Unused code
+    // A method or a property of a class that nothing calls
     "unused-class-member": "error",
+    // A `protected` member that neither the class nor its children use
     "unused-protected-class-member": "error",
-    "namespace-escape": "error",
-    "test-only-export": "error",
-    "low-signal-test": "error",
-    "unused-namespace-member": "error",
-    "unused-store-member": "error",
-    "unresolved-import": "error",
-    "unlisted-binary": "error",
-    "duplicate-export": "error",
-    "duplicate-export-alias": "error",
-    "invalid-client-export": "error",
-    "mixed-client-server-barrel": "error",
-    "misplaced-directive": "error",
-    "unprovided-inject": "error",
-    "unrendered-component": "error",
-    "unused-component-prop": "error",
-    "absent-component-prop": "error",
-    "constant-parameter": "error",
-    "unused-component-emit": "error",
-    "unused-component-input": "error",
-    "unused-component-output": "error",
-    "unused-svelte-event": "error",
+    // A Next.js server action that nothing calls
     "unused-server-action": "error",
-    "unused-load-data-key": "error",
-    "unused-effect-layer": "error",
-    "unused-tagged-error": "error",
-    "unproduced-catch-tag": "error",
-    "route-collision": "error",
-    "dynamic-segment-name-conflict": "error",
+    // An export that only the tests import
+    "test-only-export": "error",
+    // The same export name in several files, so an import can pick the wrong one
+    "duplicate-export": "error",
+    // One value that a file exports under two names
+    "duplicate-export-alias": "error",
+    // An exported function whose type stays private
+    // Off because it contradicts `unused-type`: one asks to export the props type of a component, the other refuses it
+    "private-type-leak": "off",
+
+    // --- Dependencies
+    // A package of `package.json` that nothing uses
+    "unused-deps": "error",
+    // A package in the wrong list: `dependencies` for a test or a type, `devDependencies` for shipped code
+    "misplaced-deps": "error",
+    // An import that leads to no file and no package, in CSS too
+    "unresolved-import": "error",
+    // A command of a script that no installed package provides
+    "unlisted-binary": "error",
+    // A version of the pnpm catalog that no package takes
     "unused-catalog-entry": "error",
+    // A named pnpm catalog with nothing in it
     "empty-catalog-group": "error",
+    // A `catalog:` that points to no entry of the catalog
     "unresolved-catalog-reference": "error",
+    // A pnpm override of a package that is not installed
     "unused-dependency-override": "error",
+    // A pnpm override that pnpm cannot read
     "misconfigured-dependency-override": "error",
+
+    // --- React components
+    // An optional prop that no caller ever passes
+    "absent-component-prop": "error",
+    // A parameter that receives the same value from every caller
+    "constant-parameter": "error",
+    // A prop that crosses several components with no use on the way
     "prop-drilling": "error",
+    // A component that only passes its props to another one
     "thin-wrapper": "error",
+    // Three components or more that declare the same props
     "duplicate-prop-shape": "error",
-    // Architecture
-    "cycles": "error",
+
+    // --- Next.js
+    // A `"use client"` file that exports what only the server can, such as `metadata`
+    "invalid-client-export": "error",
+    // An index file that re-exports both client and server code
+    "mixed-client-server-barrel": "error",
+    // A `"use client"` that is not on the first line, so Next.js ignores it
+    "misplaced-directive": "error",
+    // Two pages that answer the same URL
+    "route-collision": "error",
+    // Two names for one part of a URL, such as `[id]` beside `[slug]`
+    "dynamic-segment-name-conflict": "error",
+
+    // --- Architecture
+    // Packages of the workspace that import each other in a loop
+    "package-cycle": "error",
+    // A package that `bannedDependencies` refuses, below
     "policy-violation": "error",
-    // Copies
+
+    // --- Copies and complexity
+    // A block of code that exists twice
     "code-duplication": "error",
-    // Complexity and styles
-    "high-cyclomatic-complexity": "error",
+    // A function too nested to read
     "high-cognitive-complexity": "error",
-    // Without measured coverage, the score is a guess made from the imports of the tests.
+    // A complex function with few tests
+    // Off because it guesses the coverage from the imports of the tests: it named 202 functions in Petit Meme alone
     "high-crap-score": "off",
-    "long-file": "error",
-    // A test imports what it proves: a file or an export with no test is a choice.
+
+    // --- Tests
+    // A test that proves almost nothing, such as "does not crash"
+    "low-signal-test": "error",
+    // A file or an export that no test imports
+    // Off because it only follows imports: a page that Playwright opens in a browser counts as untested
     "coverage-gaps": "off",
-    // It also reports sizes that no token can hold, such as container query units.
-    "css-token-drift": "warn",
-    "css-duplicate-block": "error",
-    // A selector that follows a third-party component has no simpler form.
-    "css-selector-complexity": "warn",
-    // It does not see the classes that a library or a generated page adds.
-    "css-dead-surface": "warn",
+
+    // --- Styles
+    // A class or an animation that is used and never declared
     "css-broken-reference": "error",
-    // Feature flags
-    // It lists flags, it names no defect.
-    "feature-flag": "off",
-    // What a change weakens
+    // The same CSS declarations written twice
+    "css-duplicate-block": "error",
+    // A raw value where a design token exists
+    // Warn because some sizes have no token to use, such as the `cqw` of a drawing that scales with its frame
+    "css-token-drift": "warn",
+    // A selector too long or too deep
+    // Warn because its limit is low and a selector for a third-party component is often long: it named 40 in Workcell
+    "css-selector-complexity": "warn",
+    // A class or an animation that nothing uses
+    // Warn because it is often wrong: it named 16 animations of Multifus, and all of them run
+    "css-dead-surface": "warn",
+
+    // --- What a change weakens: `fallow audit` compares it with the code before
+    // A test removed or skipped, a lost assertion, a rule turned down
     "weakened-test": "error",
+    // A new comment that silences a tool
     "added-suppression": "error",
+    // Shipped code that acts differently under test
     "test-only-branch": "error",
-    "diverged-clone-sibling": "error",
-    // A new dependency is a choice that a pull request names, and no one can bypass the CI.
-    "added-dependency": "warn",
+    // A copy that the change adds
     "introduced-clone-group": "error",
-    // Security
+    // A fix made in one copy and forgotten in the other
+    "diverged-clone-sibling": "error",
+    // A new package in `package.json`
+    // Warn because an error would block every pull request that adds one, and no one can bypass the CI
+    "added-dependency": "warn",
+
+    // --- Security
+    // A dangerous call that outside input could reach: SQL, shell, raw HTML, file path, URL
     "security-sinks": "error",
+    // A secret or server code that the browser could load
     "server-leaks": "error",
-    // Fallow leaves these two out of the group.
+    // A key written in the code. The group leaves it out
     "hardcoded-secret": "error",
-    "secret-to-network": "error"
+    // A secret sent in a request. The group leaves it out
+    "secret-to-network": "error",
+
+    // --- Fallow itself
+    // A `fallow-ignore` comment that is useless, invalid or without a reason
+    "suppressions": "error",
+    // A list of the feature flags of the code
+    // Off because it is an inventory: it names no defect
+    "feature-flag": "off"
   },
   "framework": [
     {
@@ -106,13 +190,8 @@
     "candidates": ["security-sinks", "server-leaks"]
   },
   "lowSignalTests": {
-    // `mock-call-mirror` stays out: a call to Stripe or to Rust is what such a test has to prove.
-    "categories": [
-      "smoke",
-      "real-timer-wait",
-      "wall-clock-perf",
-      "duplicate-table-case"
-    ]
+    // Oxlint refuses the real timers and the wall clock. `mock-call-mirror` stays out: a call to Stripe or to Rust is what such a test has to prove.
+    "categories": ["smoke", "duplicate-table-case"]
   },
   "duplication": {
     // `structural` also finds a copy whose variables changed name.

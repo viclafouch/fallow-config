@@ -117,7 +117,37 @@ describe('config', () => {
   })
 })
 
+const HELD_BY_OXLINT_OR_TYPESCRIPT = {
+  'circular-dependency': 'off',
+  're-export-cycle': 'off',
+  'namespace-escape': 'off',
+  'dynamic-module-load': 'off',
+  'deprecated-export-in-use': 'off',
+  'dom-document-write': 'off',
+  'unused-component-prop': 'off',
+  'high-cyclomatic-complexity': 'off',
+  'long-file': 'off',
+  'unused-enum-member': 'off',
+  'unused-namespace-member': 'off'
+}
+
+const FRAMEWORKS_NO_PROJECT_USES = {
+  'unused-store-member': 'warn',
+  'unprovided-inject': 'warn',
+  'unrendered-component': 'warn',
+  'unused-component-emit': 'warn',
+  'unused-component-input': 'warn',
+  'unused-component-output': 'warn',
+  'unused-svelte-event': 'warn',
+  'unused-load-data-key': 'warn',
+  'unused-effect-layer': 'warn',
+  'unused-tagged-error': 'warn',
+  'unproduced-catch-tag': 'warn'
+}
+
 const RULES_THAT_DO_NOT_FAIL = {
+  ...HELD_BY_OXLINT_OR_TYPESCRIPT,
+  ...FRAMEWORKS_NO_PROJECT_USES,
   'private-type-leak': 'off',
   'high-crap-score': 'off',
   'untested-file': 'off',
