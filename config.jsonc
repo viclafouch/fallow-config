@@ -120,7 +120,7 @@
     // A function too nested to read
     "high-cognitive-complexity": "error",
     // A complex function with few tests
-    // Off because it guesses the coverage from the imports of the tests: it named 202 functions in Petit Meme alone
+    // Off because it guesses the coverage from the imports of the tests, so a function tested through another one fails
     "high-crap-score": "off",
 
     // --- Tests
@@ -139,10 +139,10 @@
     // Warn because some sizes have no token to use, such as the `cqw` of a drawing that scales with its frame
     "css-token-drift": "warn",
     // A selector too long or too deep
-    // Warn because its limit is low and a selector for a third-party component is often long: it named 40 in Workcell
+    // Warn because its limit is low and a selector for a third-party component is often long
     "css-selector-complexity": "warn",
     // A class or an animation that nothing uses
-    // Warn because it is often wrong: it named 16 animations of Multifus, and all of them run
+    // Warn because it is often wrong: it misses a class or an animation that a script or a library names
     "css-dead-surface": "warn",
 
     // --- What a change weakens: `fallow audit` compares it with the code before
