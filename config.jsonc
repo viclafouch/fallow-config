@@ -6,17 +6,15 @@
   "includeEntryExports": true,
   // A JSDoc tag never keeps a dead export alive.
   "keepExportTags": [],
+  // A rule that Fallow already sets to `error` is left out, and a group sets each of its rules.
   "rules": {
     // Unused code and dependencies
-    "unused-file": "error",
-    "unused-export": "error",
-    "unused-type": "error",
+    "unused-deps": "error",
+    "misplaced-deps": "error",
+    "suppressions": "error",
     // A component keeps its props type private, and `unused-type` refuses the export that this rule asks for.
     "private-type-leak": "off",
     "deprecated-export-in-use": "error",
-    "unused-dependency": "error",
-    "unused-dev-dependency": "error",
-    "unused-optional-dependency": "error",
     "unused-enum-member": "error",
     "unused-class-member": "error",
     "unused-protected-class-member": "error",
@@ -26,13 +24,9 @@
     "unused-namespace-member": "error",
     "unused-store-member": "error",
     "unresolved-import": "error",
-    "unlisted-dependency": "error",
     "unlisted-binary": "error",
     "duplicate-export": "error",
     "duplicate-export-alias": "error",
-    "type-only-dependency": "error",
-    "test-only-dependency": "error",
-    "dev-dependency-in-production": "error",
     "invalid-client-export": "error",
     "mixed-client-server-barrel": "error",
     "misplaced-directive": "error",
@@ -52,8 +46,6 @@
     "unproduced-catch-tag": "error",
     "route-collision": "error",
     "dynamic-segment-name-conflict": "error",
-    "stale-suppression": "error",
-    "missing-suppression-reason": "error",
     "unused-catalog-entry": "error",
     "empty-catalog-group": "error",
     "unresolved-catalog-reference": "error",
@@ -63,26 +55,18 @@
     "thin-wrapper": "error",
     "duplicate-prop-shape": "error",
     // Architecture
-    "circular-dependency": "error",
-    "re-export-cycle": "error",
-    "package-cycle": "error",
-    "boundary-violation": "error",
-    "boundary-coverage": "error",
-    "boundary-call-violation": "error",
+    "cycles": "error",
     "policy-violation": "error",
     // Copies
     "code-duplication": "error",
-    "invalid-suppression-marker": "error",
     // Complexity and styles
     "high-cyclomatic-complexity": "error",
     "high-cognitive-complexity": "error",
     // Without measured coverage, the score is a guess made from the imports of the tests.
     "high-crap-score": "off",
     "long-file": "error",
-    // A test imports what it proves: a file with no test is a choice.
-    "untested-file": "off",
-    // A test imports what it proves: an export with no test is a choice.
-    "untested-export": "off",
+    // A test imports what it proves: a file or an export with no test is a choice.
+    "coverage-gaps": "off",
     // It also reports sizes that no token can hold, such as container query units.
     "css-token-drift": "warn",
     "css-duplicate-block": "error",
@@ -91,7 +75,6 @@
     // It does not see the classes that a library or a generated page adds.
     "css-dead-surface": "warn",
     "css-broken-reference": "error",
-    "invalid-threshold-override": "error",
     // Feature flags
     // It lists flags, it names no defect.
     "feature-flag": "off",
@@ -104,56 +87,11 @@
     "added-dependency": "warn",
     "introduced-clone-group": "error",
     // Security
-    "client-server-leak": "error",
-    "server-only-import": "error",
-    "angular-trusted-html": "error",
-    "cleartext-transport": "error",
-    "code-injection": "error",
-    "command-injection": "error",
-    "dangerous-html": "error",
-    "deprecated-cipher": "error",
-    "dom-document-write": "error",
-    "dynamic-module-load": "error",
-    "dynamic-regex": "error",
-    "electron-unsafe-webpreferences": "error",
+    "security-sinks": "error",
+    "server-leaks": "error",
+    // Fallow leaves these two out of the group.
     "hardcoded-secret": "error",
-    "header-injection": "error",
-    "insecure-cookie": "error",
-    "insecure-randomness": "error",
-    "insecure-temp-file": "error",
-    "jquery-html": "error",
-    "jwt-alg-none": "error",
-    "jwt-verify-missing-algorithms": "error",
-    "llm-call-injection": "error",
-    "mass-assignment": "error",
-    "mysql-multiple-statements": "error",
-    "nextjs-open-redirect": "error",
-    "nosql-injection": "error",
-    "open-redirect": "error",
-    "path-traversal": "error",
-    "permissive-cors": "error",
-    "postmessage-wildcard-origin": "error",
-    "prototype-pollution": "error",
-    "react-router-open-redirect": "error",
-    "redos-regex": "error",
-    "remix-open-redirect": "error",
-    "resource-amplification": "error",
-    "route-send-file": "error",
-    "secret-pii-log": "error",
-    "secret-to-network": "error",
-    "sql-injection": "error",
-    "ssrf": "error",
-    "ssti": "error",
-    "template-escape-bypass": "error",
-    "tls-validation-disabled": "error",
-    "unsafe-buffer-alloc": "error",
-    "unsafe-deserialization": "error",
-    "weak-crypto": "error",
-    "webview-injection": "error",
-    "world-writable-permission": "error",
-    "xpath-injection": "error",
-    "xxe": "error",
-    "zip-slip": "error"
+    "secret-to-network": "error"
   },
   "framework": [
     {

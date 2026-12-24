@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
-import registry from 'fallow/rule-registry.json' with { type: 'json' }
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { z } from 'zod'
 
 const ROOT = resolve(import.meta.dirname, '..')
 
@@ -117,24 +117,31 @@ describe('config', () => {
   })
 })
 
-describe('the rules', () => {
-  it('takes a decision on every rule of Fallow', async () => {
-    const config = await readFile(join(ROOT, 'config.jsonc'), 'utf8')
-    const [, rules = ''] = config.split(/^ {2}"(?:rules|framework)": [[{]$/mu)
-    const declared = Array.from(
-      rules.matchAll(/^ {4}"([\w-]+)":/gmu),
-      ([, rule]) => {
-        return rule
-      }
-    )
-    const configurable = registry.rules
-      .filter((rule) => {
-        return rule.configurable
-      })
-      .map((rule) => {
-        return rule.id
-      })
+const RULES_THAT_DO_NOT_FAIL = {
+  'private-type-leak': 'off',
+  'high-crap-score': 'off',
+  'untested-file': 'off',
+  'untested-export': 'off',
+  'feature-flag': 'off',
+  'css-token-drift': 'warn',
+  'css-selector-complexity': 'warn',
+  'css-dead-surface': 'warn',
+  'added-dependency': 'warn'
+}
 
-    expect(new Set(declared)).toStrictEqual(new Set(configurable))
+describe('the rules', () => {
+  it('fails on every rule of Fallow, but for the ones decided here', () => {
+    const { stdout } = spawnSync('fallow', ['config', 'show', '--quiet'], {
+      cwd: ROOT,
+      encoding: 'utf8'
+    })
+    const { rules } = z
+      .object({ rules: z.record(z.string(), z.string()) })
+      .parse(JSON.parse(stdout))
+    const exceptions = Object.entries(rules).filter(([, severity]) => {
+      return severity !== 'error'
+    })
+
+    expect(Object.fromEntries(exceptions)).toStrictEqual(RULES_THAT_DO_NOT_FAIL)
   })
 })
