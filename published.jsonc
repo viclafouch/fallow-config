@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "extends": "./config.jsonc",
+  // The callers of a published package live outside its repository.
+  "includeEntryExports": false,
+  // Fallow does not see that the entry gives its types to these callers.
+  "testOnlyExports": { "includeTypes": false }
+}

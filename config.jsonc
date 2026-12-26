@@ -2,7 +2,7 @@
   "$schema": "./node_modules/fallow/schema.json",
   "minimumVersion": "4.0.1",
   "failOnParseError": true,
-  // An export of an entry file needs a caller too: a published package turns it off.
+  // An export of an entry file needs a caller too: `published.jsonc` turns it off.
   "includeEntryExports": true,
   // A JSDoc tag never keeps a dead export alive.
   "keepExportTags": [],
@@ -190,7 +190,7 @@
     "candidates": ["security-sinks", "server-leaks"]
   },
   // A type that only the tests import is dead code too: a test infers it from the function.
-  // A published package turns it off: Fallow does not see that its entry gives the type to callers outside.
+  // `published.jsonc` turns it off: Fallow does not see that the entry of a package gives the type to callers outside.
   "testOnlyExports": { "includeTypes": true },
   "lowSignalTests": {
     // Oxlint refuses the real timers and the wall clock. `mock-call-mirror` stays out: a call to Stripe or to Rust is what such a test has to prove.
@@ -208,7 +208,9 @@
   "health": {
     // An exception lives in the config of the project, with its reason.
     "suggestInlineSuppression": false,
-    "inlineThresholdOverrides": false
+    "inlineThresholdOverrides": false,
+    // An exception that no function needs any more fails `fallow health`. A bare `fallow` never looks.
+    "failOnStaleThresholdOverride": "stale"
   },
   "bannedDependencies": {
     "depcheck": { "replacement": "fallow" },
