@@ -36,6 +36,19 @@ import { sumOrder } from './order.ts'
 process.stdout.write(String(sumCart([1]) + sumOrder([1])))
 `
 
+const WITH_VITEST = {
+  devDependencies: { ...MANIFEST.devDependencies, vitest: '^5.1.2' }
+}
+
+const TYPE_THAT_ONLY_A_TEST_IMPORTS = {
+  'src/index.ts':
+    "import { greet } from './greet.ts'\n\ngreet({ name: 'Victor' })\n",
+  'src/greet.ts':
+    'export type Person = { name: string }\n\nexport const greet = ({ name }: Person) => {\n  process.stdout.write(name)\n}\n',
+  'src/greet.test.ts':
+    "import { expect, it } from 'vitest'\nimport type { Person } from './greet.ts'\n\nit('names a person', () => {\n  const person: Person = { name: 'Victor' }\n\n  expect(person.name).toBe('Victor')\n})\n"
+}
+
 let projectDir: string
 
 type RunParams = {
@@ -81,6 +94,54 @@ describe('config', () => {
     expect(status).toBe(0)
   })
 
+  it.each<RunParams & { title: string }>([
+    {
+      title: 'an export with no caller',
+      files: { 'src/index.ts': "export const name = 'Victor'\n" }
+    },
+    {
+      title: 'a type that only the tests import',
+      manifest: WITH_VITEST,
+      files: TYPE_THAT_ONLY_A_TEST_IMPORTS
+    }
+  ])('passes $title in a published package', async ({ files, ...params }) => {
+    const { status } = await run({
+      ...params,
+      files: {
+        '.fallowrc.jsonc': JSON.stringify({
+          extends: '../../published.jsonc'
+        }),
+        ...files
+      }
+    })
+
+    expect(status).toBe(0)
+  })
+
+  it('rejects a complexity exception that no function needs', async () => {
+    const { status } = await run({
+      command: ['health'],
+      files: {
+        '.fallowrc.jsonc': JSON.stringify({
+          extends: '../../config.jsonc',
+          health: {
+            thresholdOverrides: [
+              {
+                files: ['src/index.ts'],
+                maxCognitive: 40,
+                reason: 'It reads every format'
+              }
+            ]
+          }
+        }),
+        'src/index.ts':
+          "const greet = () => {\n  process.stdout.write('Victor')\n}\n\ngreet()\n"
+      }
+    })
+
+    expect(status).toBe(1)
+  })
+
   it.each<RunParams & { rule: string }>([
     {
       rule: 'unused-export',
@@ -88,17 +149,8 @@ describe('config', () => {
     },
     {
       rule: 'test-only-export',
-      manifest: {
-        devDependencies: { ...MANIFEST.devDependencies, vitest: '^5.1.2' }
-      },
-      files: {
-        'src/index.ts':
-          "import { greet } from './greet.ts'\n\ngreet({ name: 'Victor' })\n",
-        'src/greet.ts':
-          'export type Person = { name: string }\n\nexport const greet = ({ name }: Person) => {\n  process.stdout.write(name)\n}\n',
-        'src/greet.test.ts':
-          "import { expect, it } from 'vitest'\nimport type { Person } from './greet.ts'\n\nit('names a person', () => {\n  const person: Person = { name: 'Victor' }\n\n  expect(person.name).toBe('Victor')\n})\n"
-      }
+      manifest: WITH_VITEST,
+      files: TYPE_THAT_ONLY_A_TEST_IMPORTS
     },
     {
       rule: 'code-duplication',
