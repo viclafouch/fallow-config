@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
-  "minimumVersion": "4.0.0",
+  "minimumVersion": "4.0.1",
   "failOnParseError": true,
   // An export of an entry file needs a caller too: a published package turns it off.
   "includeEntryExports": true,
@@ -36,7 +36,7 @@
     // Off because Oxlint refuses it over the same limit, 20: `complexity`
     "high-cyclomatic-complexity": "off",
     // A file with too many lines
-    // Off because Oxlint refuses it over 700 lines: `max-lines`
+    // Off because Oxlint refuses it over 400 lines, or 700 for a test: `max-lines`
     "long-file": "off",
 
     // --- Held by TypeScript
@@ -130,7 +130,7 @@
     // Off because it only follows imports: a page that Playwright opens in a browser counts as untested
     "coverage-gaps": "off",
 
-    // --- Styles
+    // --- Styles, which only `fallow audit` and `fallow health --css` check
     // A class or an animation that is used and never declared
     "css-broken-reference": "error",
     // The same CSS declarations written twice
@@ -189,6 +189,9 @@
     // Fallow traces few sources of input: without this, it hides the other calls and passes.
     "candidates": ["security-sinks", "server-leaks"]
   },
+  // A type that only the tests import is dead code too: a test infers it from the function.
+  // A published package turns it off: Fallow does not see that its entry gives the type to callers outside.
+  "testOnlyExports": { "includeTypes": true },
   "lowSignalTests": {
     // Oxlint refuses the real timers and the wall clock. `mock-call-mirror` stays out: a call to Stripe or to Rust is what such a test has to prove.
     "categories": ["smoke", "duplicate-table-case"]
@@ -220,7 +223,7 @@
   "audit": {
     "worsened": "error",
     "gateTestFiles": true,
-    // `policy-relaxed` stays out: Fallow cannot read an npm base at the commit before, so each change of the lockfile would fail.
+    // `policy-relaxed` stays out: Fallow does not compare two versions of an npm config, so each bump of this package or of Fallow would fail.
     "failOnWeakening": [
       "test-weakened",
       "threshold-lowered",

@@ -19,7 +19,14 @@ The strict [Fallow](https://fallow.tools) config of my projects: unused code, co
    }
    ```
 
-   A published package adds `"includeEntryExports": false`: its callers live outside the repository.
+   A published package has callers outside the repository, so it adds:
+
+   ```jsonc
+   {
+     "includeEntryExports": false,
+     "testOnlyExports": { "includeTypes": false }
+   }
+   ```
 
 3. Add the script to `package.json`, and call it from `check`:
 
@@ -55,4 +62,4 @@ A project keeps in its own `.fallowrc.jsonc` what its stack or its product force
 ## Requirements
 
 - Node.js >= 26
-- `fallow` 4 or later
+- `fallow` 4.0.1 or later

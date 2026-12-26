@@ -10,7 +10,7 @@ const MANIFEST = {
   name: 'project',
   private: true,
   scripts: { start: 'node src/index.ts', fallow: 'fallow' },
-  devDependencies: { '@viclafouch/fallow-config': '^1.0.0', fallow: '^4.0.0' }
+  devDependencies: { '@viclafouch/fallow-config': '^1.0.0', fallow: '^4.0.1' }
 }
 
 const CART_TOTAL = `export const sumCart = (prices: readonly number[]) => {
@@ -85,6 +85,20 @@ describe('config', () => {
     {
       rule: 'unused-export',
       files: { 'src/index.ts': "export const name = 'Victor'\n" }
+    },
+    {
+      rule: 'test-only-export',
+      manifest: {
+        devDependencies: { ...MANIFEST.devDependencies, vitest: '^5.1.2' }
+      },
+      files: {
+        'src/index.ts':
+          "import { greet } from './greet.ts'\n\ngreet({ name: 'Victor' })\n",
+        'src/greet.ts':
+          'export type Person = { name: string }\n\nexport const greet = ({ name }: Person) => {\n  process.stdout.write(name)\n}\n',
+        'src/greet.test.ts':
+          "import { expect, it } from 'vitest'\nimport type { Person } from './greet.ts'\n\nit('names a person', () => {\n  const person: Person = { name: 'Victor' }\n\n  expect(person.name).toBe('Victor')\n})\n"
+      }
     },
     {
       rule: 'code-duplication',
