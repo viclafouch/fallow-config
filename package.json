@@ -1,6 +1,6 @@
 {
   "name": "@viclafouch/fallow-config",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "The strict Fallow config of my projects: unused code, copies, complexity, architecture and security.",
   "keywords": [
     "config",
