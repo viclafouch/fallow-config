@@ -76,7 +76,4 @@ The strict [Fallow](https://fallow.tools) config of my projects: unused code, co
 
 A project keeps in its own `.fallowrc.jsonc` what its stack or its product forces, each exception with its reason in a comment. An object merges with the one of this package, and an array replaces it.
 
-## Requirements
-
-- Node.js >= 26
-- `fallow` 4.0.1 or later
+The versions it needs are the `engines` and the `peerDependencies` of [`package.json`](package.json).
