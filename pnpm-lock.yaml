@@ -189,11 +189,11 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@viclafouch/oxc-config':
-        specifier: ^5.0.0
-        version: 5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
+        specifier: ^6.0.0
+        version: 6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
       '@viclafouch/tsconfig':
-        specifier: ^1.1.0
-        version: 1.1.0(@types/node@26.6.12)
+        specifier: ^2.0.0
+        version: 2.0.0(@types/node@26.6.12)
       fallow:
         specifier: ~4.0.1
         version: 4.0.1
@@ -824,13 +824,13 @@ packages:
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@viclafouch/oxc-config@5.0.0':
-    resolution: {integrity: sha512-F/D+kKIiWXHhhao0sxExjv0dGAV0pDUjz0X9wvN7kYjbtEvxk99yIStj35peTZnc3An/KD2zEWEsY3DQ7mJ6qg==}
+  '@viclafouch/oxc-config@6.0.0':
+    resolution: {integrity: sha512-x0Ezo4yqgcKtV/O9+icb6TzG6WWw+I/30JLI+wO7mj1NnHJprmKoLiR2teO5DjAqE2BXDRbC8djOWwPZ8kmbMw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@inlang/paraglide-js': '>= 2.29'
       '@tanstack/eslint-plugin-query': '>= 5'
-      '@tanstack/eslint-plugin-router': '>= 1.162'
+      '@tanstack/eslint-plugin-router': '>= 1.163'
       eslint-plugin-playwright: '>= 2'
       eslint-plugin-react-native: '>= 5'
       eslint-plugin-storybook: '>= 11.1'
@@ -859,8 +859,8 @@ packages:
       oxfmt:
         optional: true
 
-  '@viclafouch/tsconfig@1.1.0':
-    resolution: {integrity: sha512-n3oo4BHtqU2Fu/3UOe/oQurWco+iosfRW2zf9HWpEAEroqUsOKpGrNrzgXBl3FfmqOw8njPHc+2l6a2NKPjniw==}
+  '@viclafouch/tsconfig@2.0.0':
+    resolution: {integrity: sha512-fFiBMZ38hW3GPaKxqwjfVJxNs7dagkpzTBQYkuZ89tN7Qn5hCo/Dqlot6ZAVO/aLXN0poE2+h2iNorg5v/ZF2w==}
     engines: {node: '>=26'}
     peerDependencies:
       '@types/node': '>= 26'
@@ -1567,7 +1567,7 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@viclafouch/oxc-config@5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
+  '@viclafouch/oxc-config@6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
     dependencies:
       '@oxlint/plugins': 1.99.0
       oxlint: 1.99.0
@@ -1576,7 +1576,7 @@ snapshots:
     optionalDependencies:
       oxfmt: 0.84.0
 
-  '@viclafouch/tsconfig@1.1.0(@types/node@26.6.12)':
+  '@viclafouch/tsconfig@2.0.0(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
