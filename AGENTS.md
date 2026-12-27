@@ -7,3 +7,4 @@ The strict Fallow core of my projects. A setting that two projects share lives h
 - Outside `rules`, write an option only when its value differs from the default of Fallow.
 - An array replaces the one of this package in the project that sets it. Leave a list out of the core when a project has to complete it.
 - Try a stricter setting on every project before you release it: `pnpm pack`, then install the archive there.
+- The title of a pull request picks the next version: `fix:`, `feat:` or `feat!:`. The merge of the release pull request sends that version to npm, where it waits until I run `pnpm stage approve`. GitHub holds the checks of that pull request until I approve them. Read its number before the merge: a `BREAKING CHANGE:` line in a description makes it a major.
