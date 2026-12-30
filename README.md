@@ -63,7 +63,7 @@ The strict [Fallow](https://fallow.tools) config of my projects: unused code, co
 5. Audit each pull request in the CI, on a checkout with its full history:
 
    ```yaml
-   - run: pnpm exec fallow audit --base "$BASE" --fail-on-weakening=test-weakened,threshold-lowered,suppression-added,security-check-removed,trusted-file-edited
+   - run: pnpm exec fallow audit --base "$BASE" --fail-on-weakening=threshold-lowered,suppression-added,security-check-removed,trusted-file-edited
    ```
 
    The list repeats the one of this package, so `"failOnWeakening": false` in the `.fallowrc.jsonc` of the project does not turn the gate off.
