@@ -147,7 +147,8 @@
 
     // --- What a change weakens: `fallow audit` compares it with the code before
     // A test removed or skipped, a lost assertion, a rule turned down
-    "weakened-test": "error",
+    // Warn because it counts the tests and cannot judge them: it also refuses to remove a copy, or a test that nothing can fail
+    "weakened-test": "warn",
     // A new comment that silences a tool
     "added-suppression": "error",
     // Shipped code that acts differently under test
@@ -225,9 +226,9 @@
   "audit": {
     "worsened": "error",
     "gateTestFiles": true,
-    // `policy-relaxed` stays out: Fallow does not compare two versions of an npm config, so each bump of this package or of Fallow would fail.
+    // `test-weakened` stays out, for the reason of `weakened-test`.
+    // `policy-relaxed` stays out too: Fallow does not compare two versions of an npm config, so each bump of this package or of Fallow would fail.
     "failOnWeakening": [
-      "test-weakened",
       "threshold-lowered",
       "suppression-added",
       "security-check-removed",

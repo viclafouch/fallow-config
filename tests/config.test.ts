@@ -222,7 +222,8 @@ const RULES_THAT_DO_NOT_FAIL = {
   'css-token-drift': 'warn',
   'css-selector-complexity': 'warn',
   'css-dead-surface': 'warn',
-  'added-dependency': 'warn'
+  'added-dependency': 'warn',
+  'weakened-test': 'warn'
 }
 
 describe('the rules', () => {
